@@ -1,0 +1,14 @@
+{
+  "name": "malki-skills",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Uniwersalny pakiet 6 własnych skilli UI/UX, Motion, Mobile, Audytu, Production i WordPress Elementor dla Claude Code, Google Antigravity i OpenAI Codex.",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "list": "node scripts/install.mjs --list"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
