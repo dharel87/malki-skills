@@ -1,33 +1,30 @@
 ---
 name: malki-wp-elementor
 description: >-
-  Biblioteka przepisów i gotowych szablonów JSON/Kit (oparta na nicolai-skill)
-  do budowy stron WWW w WordPressie z Elementor Pro. Używaj WYŁĄCZNIE w
-  projektach WordPress / Elementor Pro — przy tworzeniu lub modyfikacji
-  szablonów Elementora (.json / Kit .zip), sekcji w stylu Nicolai Palmkvist,
-  efektów scroll-scrub / GSAP wewnątrz Elementora oraz stron klientów na WP.
-  Nie używaj w projektach React/Vite/Next.js (tam użyj malki-web-atelier i
-  malki-motion-craft); dla natywnych bloków Gutenberga i motywów blokowych
-  korzystaj z oficjalnego WordPress/agent-skills.
+  Buduje i modyfikuje strony WWW w WordPressie z Elementor Pro jako
+  importowalne szablony .json i pełne Kity .zip na bazie biblioteki 30+
+  przepisów (styl Nicolai Palmkvist) i 90+ gotowych szablonów źródłowych.
+  Używaj w projektach WordPress / Elementor Pro (dla natywnych bloków
+  Gutenberga użyj WordPress/agent-skills; dla stron React/Vite użyj
+  malki-web-atelier).
 ---
 
 # Malki WP Elementor (na bazie Nicolai)
 
-Skill służy do budowania stron internetowych w **WordPress + Elementor Pro**,
-które są w pełni edytowalne przez klienta i importowalne jako szablon `.json`
-lub pełny Kit `.zip`. Bazą wiedzy jest pełna biblioteka sprawdzonych przepisów
-(`recipes/`) oraz 90+ gotowych plików źródłowych (`assets/`).
+Twórz strony dla **WordPress + Elementor Pro**, które są w pełni edytowalne przez klienta i gotowe do bezbłędnego importu (`.json` lub Kit `.zip`).
 
-## Podział ról w projektach WordPress (bez konfliktów)
+## Krok 1: Dobierz właściwy przepis i komponenty
 
-- **Elementor Pro (szablony JSON, Kity, wizualne sekcje GSAP/fullPage):** ten skill (`malki-wp-elementor`).
-- **Natywne bloki Gutenberga, motywy blokowe, wtyczki PHP, WP-CLI:** doinstaluj projektowo oficjalny pakiet `npx skills add WordPress/agent-skills`.
-- **Końcowe SEO/GEO (`llms.txt`, JSON-LD), RODO i optymalizacja:** `malki-ship-ready` + `malki-design-audit`.
+1. Sprawdź wspólną bibliotekę wzorców w [components.md](components.md) (przyciski `.btn1`–`.btn3`, marquee, nav-pill, `reachout-form`, efekty scroll-driven).
+2. Wybierz pasujący przepis z tabeli poniżej i wczytaj jego plik w `recipes/` wraz ze źródłowym JSON/Kit w `assets/<nazwa-przepisu>/`.
+3. Dla natywnych bloków Gutenberga, motywów blokowych, wtyczek PHP i WP-CLI korzystaj z projektowego `WordPress/agent-skills`; dla końcowego SEO/GEO i RODO — z `malki-ship-ready`.
 
+## Krok 2: Zbuduj importowalny szablon i sprawdź kryterium ukończenia
 
-Każdy przykład = jeden **przepis** w `recipes/`. Surowe pliki źródłowe (szablony JSON,
-wideo referencyjne) leżą w `assets/<nazwa-przepisu>/`. Skill rośnie z czasem — gdy
-użytkownik pokaże nową stronę, dopisz nowy przepis i zaktualizuj indeks poniżej.
+- Trzymaj treści w natywnych widgetach Elementora (`heading`, `text-editor`, `button`), a logikę GSAP/JS wyłącznie w widgecie `html` lub `custom_css`, zachowując pełną zgodność `_element_id` ze skryptami.
+- **Kryterium ukończenia:** wygenerowany plik `.json` ma poprawną składnię JSON, zachowane pola `version`/`type`/`content`, unikalne 7-znakowe hex `id`, w pełni edytowalne teksty w natywnych widgetach oraz spójne `_element_id` dla każdego skryptu.
+
+> Każdy przykład w bibliotece to jeden przepis w `recipes/` + pliki źródłowe w `assets/<nazwa-przepisu>/`. Skill jest rozszerzalny — nowe realizacje dopisuj do tabeli poniżej.
 
 ## Biblioteka komponentów (zacznij tutaj)
 

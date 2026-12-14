@@ -25,7 +25,7 @@ const PROJECT_TEMPLATES_SRC = path.join(REPO_ROOT, "templates", "project");
 const PROFILES = {
   "web-creative": {
     label: "Strona WWW / Landing / Scrollytelling (React + Vite + Tailwind + GSAP)",
-    skills: ["malki-web-atelier", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
+    skills: ["malki-start", "malki-web-atelier", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
     recommendedExternal: [
       "npx skills add greensock/gsap-skills",
       "npx skills add vercel-labs/agent-skills --skill react-best-practices --skill composition-patterns",
@@ -33,7 +33,7 @@ const PROFILES = {
   },
   "web-3d": {
     label: "Strona WWW 3D / WebGL (React + GSAP + Three.js / R3F)",
-    skills: ["malki-web-atelier", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
+    skills: ["malki-start", "malki-web-atelier", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
     recommendedExternal: [
       "npx skills add greensock/gsap-skills",
       "npx skills add vercel-labs/agent-skills --skill react-best-practices --skill composition-patterns",
@@ -42,7 +42,7 @@ const PROFILES = {
   },
   saas: {
     label: "Aplikacja SaaS (Next.js + TypeScript + Supabase)",
-    skills: ["malki-web-atelier", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
+    skills: ["malki-start", "malki-web-atelier", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
     recommendedExternal: [
       "npx skills add vercel-labs/agent-skills --skill react-best-practices --skill composition-patterns",
       "npx skills add supabase/agent-skills --skill supabase --skill supabase-postgres-best-practices",
@@ -50,7 +50,7 @@ const PROFILES = {
   },
   "mobile-expo": {
     label: "Aplikacja mobilna React Native / Expo (iOS + Android)",
-    skills: ["malki-mobile-ui", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
+    skills: ["malki-start", "malki-mobile-ui", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
     recommendedExternal: [
       "npx skills add expo/skills",
       "npx skills add vercel-labs/agent-skills --skill react-native-skills",
@@ -58,21 +58,22 @@ const PROFILES = {
   },
   "mobile-flutter": {
     label: "Aplikacja mobilna Flutter (iOS + Android)",
-    skills: ["malki-mobile-ui", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
+    skills: ["malki-start", "malki-mobile-ui", "malki-motion-craft", "malki-design-audit", "malki-ship-ready"],
     recommendedExternal: [
       "npx skills add flutter/agent-plugins",
     ],
   },
   wordpress: {
     label: "WordPress + Elementor Pro (szablony Nicolai + opcjonalnie Gutenberg)",
-    skills: ["malki-wp-elementor", "malki-design-audit", "malki-ship-ready"],
+    skills: ["malki-start", "malki-wp-elementor", "malki-design-audit", "malki-ship-ready"],
     recommendedExternal: [
       "npx skills add WordPress/agent-skills",
     ],
   },
   all: {
-    label: "Wszystkie 6 własnych skilli (uwaga: używaj tylko gdy naprawdę potrzebujesz kompletu)",
+    label: "Wszystkie 7 własnych skilli (uwaga: używaj tylko gdy naprawdę potrzebujesz kompletu)",
     skills: [
+      "malki-start",
       "malki-web-atelier",
       "malki-motion-craft",
       "malki-mobile-ui",

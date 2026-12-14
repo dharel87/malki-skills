@@ -1,16 +1,17 @@
 # malki-skills
 
-Uniwersalny, lekki i bezkonfliktowy zestaw **6 własnych skilli** w otwartym standardzie [Agent Skills](https://agentskills.io) (`SKILL.md`), zaprojektowany pod styl **Malki Design** (`malkidesign.pl`, `fusion.malkidesign.pl`, `opimal.pl`) oraz aplikacje **React Native / Expo** i **Flutter**.
+Uniwersalny, lekki i bezkonfliktowy zestaw **7 własnych skilli** w otwartym standardzie [Agent Skills](https://agentskills.io) (`SKILL.md` + `agents/openai.yaml`), zbudowany według zasad **mattpocock/skills** (*writing-for-agents*, pozytywne promptowanie, granice faz, obowiązkowy prototyp 3 wariantów) oraz stylu **Malki Design** (`malkidesign.pl`, `fusion.malkidesign.pl`, `opimal.pl`) i aplikacji **React Native / Expo** oraz **Flutter**.
 
-Działa identycznie w **Claude Code**, **Google Antigravity** i **OpenAI Codex** (w pełni bezpieczny na **Windows PowerShell** — zero skryptów Bash-only i zero ciężkich serwerów MCP).
+Działa identycznie w **Claude Code**, **Google Antigravity** i **OpenAI Codex** (na **macOS** i **Windows PowerShell** — zero skryptów Bash-only i zero ciężkich serwerów MCP).
 
 ---
 
-## Zawartość pakietu (6 skilli)
+## Zawartość pakietu (7 skilli)
 
 | Skill | Zakres | Kiedy używać |
 |---|---|---|
-| `malki-web-atelier` | 3 archetypy wizualne (*Obsidian Tech*, *Organic Editorial*, *Monochrome Luxury*), tokeny `@theme`/`:root`, anty-slop, polska konwersja, *Signature Interactive Proof Widget* | Strony WWW, landingi, sklepy, aplikacje SaaS |
+| `malki-start` *(user-invoked)* | Router procesu + `PHASE-BOUNDARIES.md` (Kontynuuj / `/clear` / Handoff / Subagent / `/compact`) | Gdy pytasz *„od czego zacząć?”* lub kończysz fazę |
+| `malki-web-atelier` | 3 archetypy wizualne (*Obsidian Tech*, *Organic Editorial*, *Monochrome Luxury*), **obowiązkowy prototyp 3 wariantów** (`UI-PROTOTYPE.md`, `?variant=A\|B\|C`), tokeny `@theme`/`:root`, polska konwersja, *Signature Interactive Proof Widget* | Strony WWW, landingi, sklepy, aplikacje SaaS |
 | `malki-motion-craft` | Rozdział ruchu na 2 warstwy: mikrointerakcje (Emil Kowalski) + scrollytelling (GSAP + Lenis) z twardą izolacją od klas `transition-*` Tailwinda + ruch mobilny (Reanimated / Flutter) | Każda strona z animacjami lub aplikacja mobilna |
 | `malki-mobile-ui` | Domyślnie **React Native / Expo** i **Flutter** + referencje natywne **Apple HIG / SwiftUI** i **Android Material 3 / Compose** + checklista App Store / Google Play | Aplikacje mobilne iOS & Android |
 | `malki-design-audit` | Tryby `critique`, `distill`, `harden`/`break-ui`, `polish`, `learn-taste` + lekki skrypt `scripts/rwd-check.mjs` oparty o **Playwright CLI** (1440/1024/768/390, bez ciężkiego MCP) | Jednorazowa kontrola końcowa przed oddaniem |

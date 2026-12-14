@@ -1,56 +1,38 @@
 ---
 name: malki-motion-craft
 description: >-
-  Rzemiosło animacji, mikrointerakcji i scrollytellingu bez konfliktów między
-  CSS/Tailwindem, GSAP + Lenis oraz mobilnym ruchem (React Native Reanimated /
-  Flutter). Używaj zawsze przy projektowaniu przejść UI, przycisków, modali,
-  gestów, animacji scrolla (ScrollTrigger, pin-spacer, SVG paths) oraz przy
-  naprawianiu szarpiących lub wolnych animacji.
+  Projektuje i wdraża ruch w dwóch izolowanych warstwach: mikrointerakcje UI
+  (filozofia Emil Design Eng), scrollytelling (GSAP + Lenis) oraz płynne gesty
+  mobilne (React Native Reanimated / Flutter). Używaj przy animowaniu przycisków,
+  modali, przejść, sekcji na scrollu oraz przy naprawie szarpiących animacji.
 ---
 
 # Malki Motion Craft
 
-Rozdzielaj ruch na **dwie niezależne warstwy**, żeby mikrointerakcje UI nigdy nie walczyły z kinowym scrollytellingiem GSAP.
+Traktuj ruch jako **dwie odseparowane warstwy** — kontrolki UI reagują błyskawicznie, a scrollytelling ma własny, kinowy rytm i **twardą izolację** od klas przejść Tailwinda.
 
-## 1. Warstwa 1 — Mikrointerakcje UI i optyka (filozofia Emil Design Eng)
+## Krok 1: Zidentyfikuj warstwę ruchu
 
-Stosuj **wyłącznie** dla interaktywnych kontrolek UI (przyciski, zakładki, przełączniki, modale, dropdowny, toasty, karty klikalne):
+1. **Warstwa UI (przyciski, zakładki, przełączniki, modale, dropdowny, karty):**
+   - Czas `150–250ms`, krzywa `cubic-bezier(0.22, 1, 0.36, 1)`, reakcja naciśnięcia `active:scale-[0.97]`.
+   - Popovery i modale wchodzą skalą `0.95 → 1` z kontekstowym `transform-origin`.
+   - Efekty hover owijaj w `@media (hover: hover)`, zachowuj koncentryczny `border-radius` (`zewnętrzny = wewnętrzny + padding`) oraz `tabular-nums` na animowanych liczbach.
+   - Animuj wyłącznie właściwości GPU (`transform`, `opacity`, `clip-path`) w jawnie nazwanych przejściach; każda animacja UI pozostaje w pełni przerywalna w połowie ruchu.
 
-- **Czasy i krzywe:** `150ms–250ms`, mocne `ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`). Zero sztucznego `bounce` w biznesowym UI.
-- **Dotykowe sprzężenie zwrotne:** `active:scale-[0.97]` na przyciskach i kontrolkach.
-- **Kontekstowe pojawianie się:** popovery, dropdowny i modale skalują się z `0.95` do `1` (nigdy z `0`) z ustawionym `transform-origin` w miejscu wywołania.
-- **Hover tylko dla urządzeń wskazujących:** owijaj efekty hover w `@media (hover: hover)` (lub warianty Tailwinda), żeby nie „kleiły się” po stuknięciu na telefonie.
-- **Optyka detali:**
-  - Koncentryczny `border-radius`: `radius_zewnętrzny = radius_wewnętrzny + padding`.
-  - `tabular-nums` na wszystkich animowanych licznikach, cenach i pomiarach.
-  - Animuj wyłącznie właściwości GPU: `transform`, `opacity` i `clip-path`. **Nigdy** `transition: all`, `width`, `height`, `top`, `left`.
-  - Każda animacja UI musi być **przerywalna** — szybkie kliknięcie w połowie przejścia nie może powodować przeskoku ani blokady.
+2. **Warstwa Scrollytelling (Hero, przypięte sekcje `.pin-spacer`, ścieżki SVG, przejścia ekranów):**
+   - Wczytaj [references/gsap-lenis-react19.md](references/gsap-lenis-react19.md) dla bezwyciekowego wzorca `Lenis` + `ScrollTrigger` + `useGSAP({ scope })`.
+   - Stosuj kinowe czasy (`0.6s–1.2s` lub płynne `scrub: 0.6`) — są niezależne od limitu `250ms` warstwy UI.
+   - **Twarda izolacja GSAP vs Tailwind:** element sterowany przez GSAP posiada **wyłącznie** animację GSAP (bez klas `transition-all` / `transition-transform`). Gdy potrzebujesz jednocześnie wejścia GSAP i hovera CSS, rozdziel je na zewnętrzny wrapper (GSAP) i element wewnętrzny (CSS).
+   - W projektach stron kreatywnych korzystaj równolegle z projektowego `greensock/gsap-skills`.
 
-## 2. Warstwa 2 — Scrollytelling i wejścia kinowe (GSAP + Lenis)
+3. **Warstwa Mobilna (React Native / Expo i Flutter):**
+   - Wczytaj [references/mobile-motion.md](references/mobile-motion.md) — gesty 1:1, fizyka sprężysta poza wątkiem JS (Reanimated + Gesture Handler) lub `SpringSimulation` / `Curves.easeOutCubic` we Flutterze + oszczędny haptics.
 
-Stosuj dla wejść Hero, przypiętych sekcji (`.pin-spacer`), rysowanych linii SVG i przejść ekranów (jak na `fusion.malkidesign.pl` i `opimal.pl`):
+## Krok 2: Dostępność ruchu
 
-- **Wyłączenie spod limitów mikrointerakcji:** animacje wejścia Hero i sekwencje scrolla mają własny przedział (`0.6s–1.2s` lub płynne `scrub: true` / `scrub: 0.6`). Nie przycinaj ich do `250ms`.
-- **TWARDA IZOLACJA GSAP vs TAILWIND (krytyczne):**
-  - **NIGDY** nie dodawaj klas Tailwinda `transition-all`, `transition-transform` ani `transition` na elemencie animowanym przez `gsap.to()` / `gsap.from()` / `ScrollTrigger`. Dwa silniki interpolujące ten sam `transform` powodują szarpanie.
-  - Jeśli element ma jednocześnie animację wejścia GSAP i hover CSS, rozdziel je na **wrapper (GSAP)** i **wewnętrzny element (hover CSS)**.
-- **Czyszczenie w React 19:** wszystkie animacje GSAP zamykaj w `useGSAP()` z `@gsap/react` (z przekazaniem `scope: containerRef`). Pełny wzorzec integracji z `Lenis`: [references/gsap-lenis-react19.md](references/gsap-lenis-react19.md).
-- **Współpraca z `greensock/gsap-skills`:** w projektach stron kreatywnych doinstaluj projektowo `npx skills add greensock/gsap-skills` dla szczegółów API pluginów GSAP; ten skill pilnuje gustu, warstwowania i izolacji z Tailwindem.
+- Obsłuż `prefers-reduced-motion: reduce` (w GSAP przez `gsap.matchMedia()` — natychmiastowa widoczność treści bez przesunięć i pinowania).
+- Na stronach showcase'owych udostępnij jawny przełącznik `Wyłącz animacje`.
 
-## 3. Ruch mobilny (React Native / Expo i Flutter)
+## Kryterium ukończenia
 
-Gdy pracujesz nad aplikacją mobilną, wczytaj [references/mobile-motion.md](references/mobile-motion.md):
-- W React Native / Expo animacje i gesty (sheet, swipe, drag 1:1) działają **poza wątkiem JS** (Reanimated worklets + Gesture Handler + haptics).
-- We Flutterze używaj fizyki sprężystej (`SpringSimulation`) lub krzywych `Curves.easeOutCubic` i `ImplicitlyAnimatedWidget` bez przebudowywania całych drzew.
-
-## 4. Dostępność i kontrola ruchu
-
-- Zawsze respektuj `prefers-reduced-motion: reduce` (w GSAP przez `gsap.matchMedia()` — wyłączaj przesunięcia i pinowanie, zostawiając natychmiastową widoczność treści).
-- Na stronach showcase'owych (jak `malkidesign.pl`) rozważ jawny przełącznik `Wyłącz animacje` dla użytkowników wrażliwych na ruch.
-
-## 5. Definition of Done (weryfikuj RAZ na końcu)
-
-- [ ] Żaden element kontrolowany przez GSAP/ScrollTrigger nie ma klas Tailwinda `transition-all` / `transition-transform`.
-- [ ] Brak `transition: all`; wszystkie przejścia animują wyłącznie `transform`, `opacity` lub `clip-path`.
-- [ ] Wszystkie wywołania GSAP w React żyją w `useGSAP({ scope })` i poprawnie sprzątają po odmontowaniu (zero wycieków ScrollTrigger).
-- [ ] Obsłużono `prefers-reduced-motion: reduce`, a kontrolki UI nie mają lepkich stanów hover na dotyku.
+Każdy animowany element należy jednoznacznie do jednej warstwy (zero nakładania GSAP + Tailwind `transition-*`), animowane są wyłącznie właściwości GPU, wszystkie instancje GSAP sprzątają po sobie w `useGSAP({ scope })`, a `prefers-reduced-motion` pozostawia pełną czytelność treści.

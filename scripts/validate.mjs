@@ -68,6 +68,19 @@ for (const entry of fs.readdirSync(SKILLS_DIR, { withFileTypes: true })) {
     }
   }
 
+  // Sprawdź metadane Codexa (agents/openai.yaml)
+  const openaiYaml = path.join(skillDir, "agents", "openai.yaml");
+  if (!fs.existsSync(openaiYaml)) {
+    console.error(`[FAIL] ${dirName}: brak pliku agents/openai.yaml`);
+    errors += 1;
+  } else {
+    const yamlContent = fs.readFileSync(openaiYaml, "utf8");
+    if (!/display_name:\s*.+/.test(yamlContent) || !/short_description:\s*.+/.test(yamlContent)) {
+      console.error(`[FAIL] ${dirName}/agents/openai.yaml: brak display_name lub short_description`);
+      errors += 1;
+    }
+  }
+
   console.log(`[OK] ${dirName} (${content.split(/\r?\n/).length} linii)`);
 }
 
